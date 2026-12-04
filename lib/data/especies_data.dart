@@ -24,4 +24,11 @@ final List<Especie> especiesCerrado = [
     status: 'EN',
     descricao: 'Orquídea é uma família de plantas que se destaca por sua beleza e diversidade.',
   ),
+  Especie(
+    nome: 'Cavalo',
+    nomeCientifico: 'Equus caballus',
+    tipo: TipoEspecie.fauna,
+    status: 'LC',
+    descricao: 'um mamífero herbívoro de grande porte, da família Equidae, adaptado para correr em áreas abertas e viver em grupo.',
+  ),
 ];

@@ -1,8 +1,16 @@
+import 'package:cerradovivo/pages/especies_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:cerradovivo/pages/especies_page.dart';
 
 class HomePage extends StatelessWidget {
 
     const HomePage({super.key});
+
+    void _abrir(BuildContext context, Widget pagina){
+        Navigator.push(
+            context, MaterialPageRoute(builder: (_) => pagina)
+        );
+    }
 
     @override
     Widget build(BuildContext context){
@@ -17,10 +25,19 @@ class HomePage extends StatelessWidget {
                             const SizedBox(height: 24),
                             const Icon(Icons.park, size:96, color: Color(0xFF6B8E23)),
                             const SizedBox(height: 16),
+                            const Text("Cerrado, cerrado"),
+                            const Spacer(),
+                            FilledButton.icon(
+                                onPressed: () => _abrir(context, const EspeciesPage()),
+                                icon: const Icon(Icons.search),
+                                label: const Text("Explorar espécies"),
+                            ),
                         ],
                     ),
                 ),
             ),
         );
     }
+
+
 }
