@@ -1,6 +1,12 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:cerradovivo/app.dart';
-
-void main(){
-  runApp(const CerradoVivoApp());
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:cerradovivo/providers/avistamento_provider.dart';
+void main() {
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => AvistamentoProvider(),
+      child: const CerradoVivoApp(),
+    )
+  );
 }
