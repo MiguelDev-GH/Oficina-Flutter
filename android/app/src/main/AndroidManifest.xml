@@ -1,4 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-premission android:name="android.permissions.INTERNET">
     <application
         android:label="cerradovivo"
         android:name="${applicationName}"
