@@ -36,6 +36,19 @@ class _ClimaPageState extends State<ClimaPage> {
       appBar: AppBar(
         title: const Text('Clima no Cerrado'),
         actions: [
+          DropdownButtonHideUnderline(
+            child: DropdownButton<String>(
+              value: lugarEscolhido,
+              items: lugares.keys
+                  .map((nome) => DropdownMenuItem(value: nome, child: Text(nome)))
+                  .toList(),
+              onChanged: (novo) {
+                if (novo == null) return;
+                lugarEscolhido = novo;
+                recarregar();
+              },
+            ),
+          ),
           IconButton(
             tooltip: 'Atualizar',
             onPressed: recarregar,
@@ -83,7 +96,7 @@ class _ClimaPageState extends State<ClimaPage> {
                   backgroundColor: cor.withValues(alpha: 0.15),
                 ),
                 const SizedBox(height: 8),
-                const Text('Local: Brasília-DF'),
+                Text('Local: $lugarEscolhido'),
               ],
             ),
           );

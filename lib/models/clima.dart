@@ -7,7 +7,7 @@ class Clima {
   factory Clima.fromJson(Map<String, dynamic> json) {
     final atual = json['current'] as Map<String, dynamic>;
     return Clima(
-      temperatura: (atual['temperatura_2m'] as num).toDouble(),
+      temperatura: (atual['temperature_2m'] as num).toDouble(),
       umidade: (atual['relative_humidity_2m'] as num).toInt(),
     );
   }

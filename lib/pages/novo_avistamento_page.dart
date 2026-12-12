@@ -16,6 +16,8 @@ class _NovoAvistamentoPageState extends State<NovoAvistamentoPage>{
 
   final _formKey = GlobalKey<FormState>();
   final _localController = TextEditingController();
+  DateTime? _data;
+  TimeOfDay? _horario;
   Especie? _especie;
   int _quantidade = 1;
 
@@ -24,6 +26,28 @@ class _NovoAvistamentoPageState extends State<NovoAvistamentoPage>{
     _localController.dispose();
     super.dispose();
   }
+
+  void selecionarDataFunc () async {
+    final selecionarData = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2000, 1, 1),
+      lastDate: DateTime.now(),
+    );
+    setState(() => _data = selecionarData);
+  }
+
+  void selecinonarHorarioFunc () async {
+    final selecionarHorario = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.now(),
+    );
+    setState(() {
+     _horario = selecionarHorario; 
+    });
+  }
+
+  String dois (int n) => n.toString().padLeft(2, '0');
 
   void salvar(){
 
@@ -34,7 +58,13 @@ class _NovoAvistamentoPageState extends State<NovoAvistamentoPage>{
             local: _localController.text,
             especie: _especie!,
             quantidade: _quantidade,
-            data: DateTime.now(),
+            data: DateTime(
+              _data!.year,
+              _data!.month,
+              _data!.day,
+              _horario!.hour,
+              _horario!.minute,
+            ),
         ), //Avistamento
     );
 
@@ -78,6 +108,27 @@ class _NovoAvistamentoPageState extends State<NovoAvistamentoPage>{
                   border: OutlineInputBorder(),
                 ),
                 validator: (value) => value == null || value.trim().length < 3 ? "Informe o local (Mínimo de 3 caracteres)" : null,
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Text(_data == null 
+                  ? "Selecione uma data: " 
+                  : "Selecione uma data: ${dois(_data!.day)}/${dois(_data!.month)}/${_data!.year}"),
+                  IconButton(
+                    onPressed: selecionarDataFunc,
+                    icon: Icon(Icons.calendar_month),
+                  ),
+                ]
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Text(_horario == null 
+                  ? "Selecione um horário: " 
+                  : "Selecione um horário: ${dois(_horario!.hour)}:${dois(_horario!.minute)}"),
+                  IconButton(onPressed: selecinonarHorarioFunc, icon: Icon(Icons.access_time_outlined))
+                ],
               ),
               const SizedBox(height: 16),
               Row(

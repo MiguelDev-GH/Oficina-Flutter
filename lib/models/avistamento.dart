@@ -1,4 +1,5 @@
 import 'package:cerradovivo/models/especie.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Avistamento {
   final Especie especie;
@@ -16,6 +17,6 @@ class Avistamento {
   String get dataFormatada {
     String dois (int n) => n.toString().padLeft(2, '0');
     return '${dois(data.day)}/${dois(data.month)}/${data.year} '
-    '${data.hour}/${data.minute}';
+    '${dois(data.hour)}:${dois(data.minute)}';
   }
 }
